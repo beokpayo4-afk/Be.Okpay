@@ -29,7 +29,7 @@ register_exception_handlers(app)
 app.include_router(api_router, prefix="/api/v1")
 
 
-@app.get("/", tags=["Root"], summary="API Root")
+@app.api_route("/", methods=["GET", "HEAD"], tags=["Root"], summary="API Root")
 def read_root():
     return {
         "message": "BE.OKPAY Backend API is running",
