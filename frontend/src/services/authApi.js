@@ -2,8 +2,9 @@
  * Frontend API client for BE.OKPAY FastAPI Authentication endpoints.
  */
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1'
+).replace(/\/+$/, '');
 
 async function apiRequest(path, options = {}) {
   const { headers = {}, ...rest } = options;
@@ -19,7 +20,7 @@ async function apiRequest(path, options = {}) {
     });
   } catch {
     throw new Error(
-      'Unable to connect to the BE.OKPAY backend server (http://127.0.0.1:8000). Please ensure the FastAPI server is running.'
+      `Unable to connect to the BE.OKPAY backend server (${API_BASE_URL}). Please try again in a moment.`
     );
   }
 
